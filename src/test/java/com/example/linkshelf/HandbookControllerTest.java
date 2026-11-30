@@ -1,6 +1,7 @@
 package com.example.linkshelf;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
@@ -51,5 +52,23 @@ class HandbookControllerTest {
     void aboutEscapesTheEditorName() throws Exception {
         mvc.perform(get("/about").param("editor", "<b>x</b>"))
                 .andExpect(content().string(containsString("&lt;b&gt;x&lt;/b&gt;")));
+    }
+
+    @Test
+    void helloEscapeHtml() throws Exception {
+        mvc.perform(get("/hello").param("name", "<script>alert(1)</script>"))
+            .andExpect(content().string(not(containsString("<script>"))))
+            .andExpect(content().string(containsString("&lt;script&gt;")));
+    }
+    
+    @Test
+    void docsRejectsPathTraversal() throws Exception {
+        mvc.perform(get("/docs").param("name", "../pom.xml")).andExpect(status().isBadRequest()); 
+    }
+
+    @Test
+    void pingRejectsShellCharacters() throws Exception {
+        mvc.perform(get("/ping").param("host", "example.com; cat /etc/passwd"))
+            .andExpect(status().isBadRequest());
     }
 }
