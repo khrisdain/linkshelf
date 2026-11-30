@@ -59,7 +59,7 @@ public class HandbookController {
     // After sign-in, sends the user back where they came from, but only to our own pages.
     @GetMapping("/login/done")
     public void loginDone(@RequestParam(defaultValue = "/") String next, HttpServletResponse response) throws IOException {
-        response.sendRedirect(SAFE_REDIRECTS.getOrDefault(next, "/));
+        response.sendRedirect(SAFE_REDIRECTS.getOrDefault(next, "/"));
     }
 
     // Ops health check: can this server reach a host? No shell Involved
