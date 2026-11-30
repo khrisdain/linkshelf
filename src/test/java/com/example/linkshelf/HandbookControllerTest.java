@@ -57,9 +57,10 @@ class HandbookControllerTest {
     @Test
     void helloEscapeHtml() throws Exception {
         mvc.perform(get("/hello").param("name", "<script>alert(1)</script>"))
-            .andExcept(content().string(not(containsString("<script>")))
-            .andExcept(content().string(containsString("&lt;script&gt;")));
-
+            .andExpect(content().string(not(containsString("<script>")))
+            .andExpect(content().string(containsString("&lt;script&gt;")));
+    }
+    
     @Test
     void docsRejectsPathTraversal() throws Exception {
         mvc.perform(get("/docs").param("name", "../pom.xml")).andExpect(status().isBadRequest()); 
