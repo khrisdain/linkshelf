@@ -47,10 +47,10 @@ public class HandbookController {
     public ResponseEntity<String> docs(@RequestParam String name) throws IOException {
         Path file = DOCS.resolve(name).normalize();
         if (!file.startsWith(DOCS)) {
-            return ResponseEntitu.badRequest().body("bad page name");
+            return ResponseEntity.badRequest().body("bad page name");
         }
         try {
-            return ResponseEntity.ok(Files.readString(file, StandardChartsets.UTF_8));
+            return ResponseEntity.ok(Files.readString(file, StandardCharsets.UTF_8));
         } catch (NoSuchFileException e) {
             return ResponseEntity.notFound().build();
         }
@@ -66,10 +66,12 @@ public class HandbookController {
     @GetMapping(value = "/ping", produces = MediaType.TEXT_PLAIN_VALUE)
     public ResponseEntity<String> ping(@RequestParam String host) throws IOException {
         if (!HOSTNAME.matcher(host).matches()) {
-            return ResponseEntity.badRequest().body("bad host")
+            return ResponseEntity.badRequest().body("bad host");
         }
         try {
             boolean reachable = InetAddress.getByName(host).isReachable(2000);
+            return ResponseEntity.ok(reachable ? "reachable" : "unreachable");
+        } catch (UnknownHostException e) {
             return ResponseEntity.ok("unknown host");
         }
     }
