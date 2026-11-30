@@ -57,7 +57,7 @@ class HandbookControllerTest {
     @Test
     void helloEscapeHtml() throws Exception {
         mvc.perform(get("/hello").param("name", "<script>alert(1)</script>"))
-            .andExpect(content().string(not(containsString("<script>")))
+            .andExpect(content().string(not(containsString("<script>"))))
             .andExpect(content().string(containsString("&lt;script&gt;")));
     }
     
